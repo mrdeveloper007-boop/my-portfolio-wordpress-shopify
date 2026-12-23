@@ -21,8 +21,8 @@ import moroccoShot from "./assets/images/morocco.jpg";
 import centShot from "./assets/images/cent.jpg";
 import galShot from "./assets/images/gal.jpg";
 import nanoShot from "./assets/images/nano.jpg";
-import graceShot from "./assets/images/grace.jpg";
-import blackAugustShot from "./assets/images/augustin.jpg";
+import emblazerShot from "./assets/images/emblazer.jpg";
+import secretoShot from "./assets/images/secreto.jpg";
 import fashionphileShot from "./assets/images/fashionphile.jpg";
 import kiddospaceShot from "./assets/images/kiddospace.jpg";
 import scrubserShot from "./assets/images/scrubser.jpg";
@@ -167,12 +167,12 @@ export const wordpressSites = [
     url: "https://nanoblueskies.com/"
   },
   {
-    name: "Grace Omena",
+    name: "Emblazers Academy",
     platform: "WordPress",
-    desc: "Author website with a book showcase hero, plus Books, About, Blogs and Contact pages.",
-    tags: ["WordPress","Author","Book showcase"],
-    image: graceShot,
-    url: "https://graceomena.com/"
+    desc: "Education platform with a three-tap test builder (board, class, subject), MCQ bank, past papers and an English and Urdu toggle.",
+    tags: ["WordPress", "EdTech", "Interactive tool"],
+    image: emblazerShot,
+    url: "https://emblazerschoolacademy-com-335514.hostingersite.com/"
   },
   {
     name: "Speak Now",
@@ -191,12 +191,12 @@ export const wordpressSites = [
     url: "https://sisini.org/"
   },
   {
-    name: "Black August in the Park",
+    name: "Secreto Restaurant",
     platform: "WordPress",
-    desc: "Event website with Book Your Hotel and Get Your Pass buttons in the header, plus FAQ, album and events pages.",
-    tags: ["WordPress","Events","Ticketing links"],
-    image: blackAugustShot,
-    url: "https://blackaugustinthepark.com/"
+    desc: "Restaurant website with a full-screen hero slider, Reserve a Table and Our Menu actions, contact details and social links.",
+    tags: ["WordPress", "Restaurant", "Reservations"],
+    image: secretoShot,
+    url: "https://secretorestaurant.com/"
   }
 ];
 
