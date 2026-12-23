@@ -14,7 +14,7 @@ import gcuLogo from "./assets/images/gculogo.png";
 import athenaShot from "./assets/images/athena.jpg";
 import sisiniShot from "./assets/images/sisini.jpg";
 import speakNowShot from "./assets/images/speaknow.jpg";
-import blackAugustShot from "./assets/images/augustin.jpg";
+import dccShot from "./assets/images/dcc.jpg";
 
 export const profile = {
   name: "Abdul Qadeer",
@@ -29,8 +29,8 @@ export const profile = {
   whatsapp: "https://wa.me/923134503753",
   linkedin: "https://www.linkedin.com/in/qadeer-ghaffar-665430197/",
   github: "https://github.com/mrdeveloper007-boop",
-  resumeUrl: "/Abdul-Qadeer-Shopify-Full-Stack-Developer.pdf",
-  resumeFilename: "Abdul-Qadeer-Shopify-Full-Stack-Developer.pdf"
+  resumeUrl: "/Abdul-Qadeer-Shopify-WordPress-Full-Stack-Developer.pdf",
+  resumeFilename: "Abdul-Qadeer-Shopify-WordPress-Full-Stack-Developer.pdf"
 };
 
 export const hero = {
@@ -64,28 +64,28 @@ export const sites = [
     url: "https://athenamedicalheadwear.com/"
   },
   {
+    name: "Democracy Council (DCC)",
+    platform: "WordPress",
+    desc: "Fully custom theme built from scratch with per-section PHP partials, an interactive SVG world map and ACF toggles to show or hide each section per page.",
+    tags: ["WordPress", "PHP", "ACF", "Vanilla JS"],
+    image: dccShot,
+    url: "https://demcouncil.org/"
+  },
+  {
+    name: "Speak Now",
+    platform: "WordPress",
+    desc: "Custom theme where editors control padding, typography and colours per section through ACF, plus a custom subscriber post type.",
+    tags: ["WordPress", "ACF", "Custom post type", "CSS variables"],
+    image: speakNowShot,
+    url: "https://togetherwespeaknow.org/"
+  },
+  {
     name: "Sisi Ni",
     platform: "WordPress",
     desc: "Nonprofit website supporting refugee families at Dzaleka, Malawi, built around stories and a clear Give Now action.",
     tags: ["WordPress", "Custom design", "Donations"],
     image: sisiniShot,
     url: "https://sisini.org/"
-  },
-  {
-    name: "Speak Now",
-    platform: "WordPress",
-    desc: "Website for a youth mental health organisation, with programme pages, chapter sign-up and a donate button.",
-    tags: ["WordPress", "Custom design", "Multi-level menu"],
-    image: speakNowShot,
-    url: "https://togetherwespeaknow.org/"
-  },
-  {
-    name: "Black August in the Park",
-    platform: "WordPress",
-    desc: "Event website with ticket and hotel booking calls to action, FAQ, album and events pages.",
-    tags: ["WordPress", "Events", "Ticketing links"],
-    image: blackAugustShot,
-    url: "https://blackaugustinthepark.com/"
   }
 ];
 
@@ -171,7 +171,7 @@ export const experience = [
   {
     role: "Shopify Full Stack Developer — Dawn Custom Pages",
     company: "Fashionphile",
-    location: "Global · Fashion Resale",
+    location: "Onsite · Integriti · Fashion resale",
     date: "Dec 2025 – Feb 2026",
     url: "https://www.fashionphile.com/",
     bullets: [
@@ -183,7 +183,7 @@ export const experience = [
   {
     role: "Shopify Full Stack Developer — International Storefront",
     company: "The Kiddospace",
-    location: "42+ stores worldwide",
+    location: "Onsite · PrimeTK · 42+ stores worldwide",
     date: "Mar 2025 – Oct 2025",
     url: "https://thekiddospacestore.com/",
     bullets: [
@@ -195,13 +195,24 @@ export const experience = [
   {
     role: "Shopify Full Stack Developer — Dawn From Scratch",
     company: "Scrubser",
-    location: "Premium scrubs brand",
+    location: "Remote · BrainSpate · Premium scrubs brand",
     date: "Mar 2024 – Dec 2024",
     url: "https://scrubser-shop.com/",
     bullets: [
       "Built the Dawn-based storefront from scratch — branding, layout, navigation, architecture",
       "Multi-level brand-based navigation + dynamic homepage sections",
       "Shopify-native filtering/facets; minimal third-party app dependency"
+    ]
+  },
+  {
+    role: "Shopify Full Stack Developer — Custom Storefront",
+    company: "Shopify Ammarah Khan",
+    location: "Onsite · DMS",
+    date: "Jul 2023 – Jan 2024",
+    bullets: [
+      "Built multi-level navigation, a mega menu and homepage hero / featured collection sections via the Theme Customizer",
+      "Surfaced fabric, care, sizing and delivery info through metafields, theme blocks and accordions",
+      "Set up Search & Discovery filtering; added a WhatsApp consultation CTA and newsletter signup"
     ]
   },
   {
@@ -214,39 +225,6 @@ export const experience = [
       "Pixel-perfect header + hover-triggered mega menu across desktop and mobile",
       "Custom product page with metafield lens bundles + dynamic pricing logic",
       "Integrated third-party virtual try-on tool with seamless UI placement"
-    ]
-  },
-  {
-    role: "WordPress Developer — Nonprofit Website",
-    company: "Sisi Ni",
-    location: "Refugee-support nonprofit · Malawi",
-    date: "Freelance",
-    url: "https://sisini.org/",
-    bullets: [
-      "Built the website around the organisation’s stories, with menu links for Ways To Give, Our Story and Their Stories",
-      "Added a Give Now button in the header so supporters can donate from any page"
-    ]
-  },
-  {
-    role: "WordPress Developer — Organisation Website",
-    company: "Speak Now",
-    location: "Youth mental health organisation",
-    date: "Freelance",
-    url: "https://togetherwespeaknow.org/",
-    bullets: [
-      "Multi-level menu for About, Programs, Resources and Press, with a Donate button always visible",
-      "Chapter sign-up announcement bar, social links and cookie-consent banner"
-    ]
-  },
-  {
-    role: "WordPress Developer — Event Website",
-    company: "Black August in the Park",
-    location: "Live music event",
-    date: "Freelance",
-    url: "https://blackaugustinthepark.com/",
-    bullets: [
-      "Full-width event homepage with Book Your Hotel and Get Your Pass buttons in the header",
-      "Pages for About, FAQ, Album and Events"
     ]
   },
   {
