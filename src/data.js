@@ -50,9 +50,9 @@ export const hero = {
     "I design and engineer Shopify stores and WordPress websites that ship revenue — pixel-perfect themes, custom apps, and Plus-tier checkout customizations.",
   metrics: [
     {value: "3+", label: "Years on Shopify"},
-    {value: "100+", label: "Stores & sites delivered"},
+    {value: "100+", label: "Shopify stores delivered"},
     {value: "3", label: "Private apps shipped"},
-    {value: "90+", label: "Avg Lighthouse"}
+    {value: "300+", label: "WordPress sites, incl. WooCommerce"}
   ]
 };
 

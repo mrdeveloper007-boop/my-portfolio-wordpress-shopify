@@ -649,7 +649,7 @@ function WordPressSites() {
       id="wordpress"
       eyebrow="WordPress websites"
       title="WordPress sites, from custom themes to WooCommerce."
-      sub="Business, nonprofit and eCommerce websites that are live today. Screenshots are taken from the live sites."
+      sub="Around 300+ WordPress websites delivered, including WooCommerce stores. These are some of the live ones. Screenshots are taken from the live sites."
       items={wordpressSites}
     />
   );

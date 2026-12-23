@@ -8,25 +8,26 @@
 @media (min-width: 1700px) { :root { --shell-max: 1380px; font-size: 17px; } html body, html #root { font-size: 1rem; } }
 @media (min-width: 2200px) { :root { --shell-max: 1700px; font-size: 20px; } html body, html #root { font-size: 1rem; } }
 
-$bg:            #0a0e16;
-$bg-elev:       #10182b;
-$bg-elev-2:     #16203a;
-$border:        rgba(255, 255, 255, 0.07);
+$bg:            #0B0B0F;
+$bg-elev:       #131318;
+$bg-elev-2:     #1A1A22;
+$border:        rgba(255, 255, 255, 0.08);
 $border-strong: rgba(255, 255, 255, 0.14);
-$ink:           #f8fafc;
-$ink-dim:       rgba(248, 250, 252, 0.72);
-$ink-mute:      rgba(248, 250, 252, 0.5);
-$accent:        #10b981;
-$accent-2:      #34d399;
-$accent-dark:   #059669;
-$accent-soft:   rgba(16, 185, 129, 0.14);
+$ink:           #F4F4F5;
+$ink-dim:       #A1A1AA;
+$ink-mute:      #71717A;
+$accent:        #5942FF;
+$accent-2:      #8B7BFF;
+$accent-dark:   #3A26D9;
+$accent-soft:   rgba(89, 66, 255, 0.16);
+$green:         #3DDC84;
 
 $radius-sm: 10px;
 $radius:    16px;
 $radius-lg: 22px;
 
-$display-font: 'Space Grotesk', 'Manrope', system-ui, sans-serif;
-$body-font:    'Manrope', system-ui, -apple-system, sans-serif;
+$display-font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$body-font:    'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 $mono-font:    'JetBrains Mono', 'Fira Code', ui-monospace, Menlo, Consolas, monospace;
 
 $shell-max: var(--shell-max);
@@ -53,8 +54,8 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(circle at 80% -10%, rgba(16, 185, 129, 0.08), transparent 45%),
-    radial-gradient(circle at 0% 100%, rgba(99, 102, 241, 0.05), transparent 50%);
+    radial-gradient(ellipse 70% 45% at 50% -8%, rgba(89, 66, 255, 0.30), transparent 70%),
+    radial-gradient(circle at 0% 100%, rgba(89, 66, 255, 0.06), transparent 50%);
   pointer-events: none;
   z-index: -1;
 }
@@ -79,10 +80,10 @@ ul, ol {
   list-style: none;
 }
 
-.aq-accent { color: $accent; }
+.aq-accent { color: $accent-2; }
 
 .aq-name {
-  background: linear-gradient(120deg, $accent 0%, $accent-2 50%, #a7f3d0 100%);
+  background: linear-gradient(120deg, #8B7BFF 0%, #B7ACFF 50%, #8B7BFF 100%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -115,7 +116,7 @@ ul, ol {
   transform-origin: left center;
   transform: scaleX(0);
   transition: transform 0.1s linear;
-  box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+  box-shadow: 0 0 12px rgba(89, 66, 255, 0.6);
 }
 
 /* ==================================================================
@@ -123,8 +124,8 @@ ul, ol {
    ================================================================== */
 .aq-reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s $ease, transform 0.7s $ease;
+  transform: translateY(28px);
+  transition: opacity 0.8s $ease, transform 0.8s $ease;
 }
 
 .aq-reveal.is-in {
@@ -140,16 +141,50 @@ ul, ol {
   top: 0;
   z-index: 50;
   width: 100%;
-  background: rgba(10, 14, 22, 0.55);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  background: transparent;
   border-bottom: 1px solid transparent;
-  transition: background 0.3s $ease, border-color 0.3s $ease;
 }
 
+.aq-header .aq-header-inner { padding-top: 1.4rem; padding-bottom: 1.4rem; }
+
+/* Browsers without scroll-driven animations fall back to a class toggle */
 .aq-header.is-scrolled {
-  background: rgba(10, 14, 22, 0.85);
-  border-bottom-color: $border;
+  background: rgba(11, 11, 15, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+.aq-header.is-scrolled .aq-header-inner { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+
+@keyframes aq-header-shrink {
+  to {
+    background-color: rgba(11, 11, 15, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07), 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+}
+@keyframes aq-header-pad { to { padding-top: 0.875rem; padding-bottom: 0.875rem; } }
+@keyframes aq-mark-shrink { to { transform: scale(0.88); } }
+
+@supports (animation-timeline: scroll()) {
+  .aq-header {
+    animation: aq-header-shrink linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 120px;
+  }
+  .aq-header .aq-header-inner {
+    animation: aq-header-pad linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 120px;
+  }
+  .aq-header .aq-mark {
+    transform-origin: left center;
+    animation: aq-mark-shrink linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 120px;
+  }
+  .aq-header.is-scrolled { box-shadow: none; }
 }
 
 .aq-header-inner {
@@ -180,11 +215,11 @@ ul, ol {
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  background: linear-gradient(135deg, $accent 0%, $accent-dark 100%);
+  background: $accent;
   color: #fff;
   font-size: 0.85rem;
   letter-spacing: 0.02em;
-  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.4);
+  box-shadow: 0 6px 18px rgba(89, 66, 255, 0.4);
 }
 
 .aq-mark-badge.sm {
@@ -200,7 +235,7 @@ ul, ol {
   letter-spacing: -0.01em;
 }
 
-.aq-mark-dot { color: $accent; }
+.aq-mark-dot { color: $accent-2; }
 
 .aq-nav {
   display: flex;
@@ -237,16 +272,17 @@ ul, ol {
   border-radius: 50%;
   background: $accent;
   transform: translateX(-50%);
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.7);
+  box-shadow: 0 0 10px rgba(89, 66, 255, 0.7);
 }
 
 .aq-nav-cta {
   margin-left: 0.5rem;
-  padding: 0.55rem 1.1rem !important;
-  background: linear-gradient(135deg, $accent 0%, $accent-dark 100%);
+  padding: 0.6rem 1.2rem !important;
+  background: $accent;
   color: #fff !important;
-  font-weight: 600 !important;
-  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+  font-weight: 700 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 24px -8px rgba(89, 66, 255, 0.7);
 }
 
 .aq-nav-cta:hover {
@@ -313,8 +349,8 @@ ul, ol {
   height: 540px;
   background: radial-gradient(
     circle,
-    rgba(16, 185, 129, 0.32) 0%,
-    rgba(16, 185, 129, 0.06) 55%,
+    rgba(89, 66, 255, 0.32) 0%,
+    rgba(89, 66, 255, 0.06) 55%,
     transparent 75%
   );
   filter: blur(50px);
@@ -364,9 +400,9 @@ ul, ol {
 }
 
 .aq-pill-status {
-  background: $accent-soft;
-  border-color: rgba(16, 185, 129, 0.3);
-  color: #6ee7b7;
+  background: rgba(61, 220, 132, 0.10);
+  border-color: rgba(61, 220, 132, 0.30);
+  color: #3DDC84;
   font-weight: 600;
 }
 
@@ -374,14 +410,14 @@ ul, ol {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: $accent;
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
+  background: $green;
+  box-shadow: 0 0 0 4px rgba(61, 220, 132, 0.18);
   animation: aq-pulse 2s infinite;
 }
 
 @keyframes aq-pulse {
-  0%, 100% { box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18); }
-  50%      { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);    }
+  0%, 100% { box-shadow: 0 0 0 4px rgba(61, 220, 132, 0.18); }
+  50%      { box-shadow: 0 0 0 8px rgba(61, 220, 132, 0);    }
 }
 
 .aq-eyebrow {
@@ -390,16 +426,17 @@ ul, ol {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  color: $accent;
+  color: $accent-2;
   margin: 0 0 0.85rem;
 }
 
 .aq-hero-title {
   font-family: $display-font;
-  font-size: clamp(2.25rem, 5vw, 3.6rem);
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-  margin: 0 0 1.1rem;
+  font-weight: 800;
+  font-size: clamp(2.25rem, 4vw, 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  margin: 0 0 1.25rem;
 }
 
 .aq-hero-sub {
@@ -422,38 +459,38 @@ ul, ol {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.85rem 1.4rem;
+  padding: 1.125rem 1.875rem;
   font-family: $display-font;
-  font-size: 0.95rem;
-  font-weight: 600;
-  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 14px;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: transform 0.2s $ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
   white-space: nowrap;
 }
 
 .aq-btn-primary {
-  background: linear-gradient(135deg, $accent 0%, $accent-dark 100%);
+  background: $accent;
   color: #fff;
-  box-shadow: 0 10px 28px rgba(16, 185, 129, 0.35);
+  box-shadow: 0 10px 30px -10px rgba(89, 66, 255, 0.6);
 }
 
-.aq-btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 36px rgba(16, 185, 129, 0.5);
+.aq-btn-primary:hover,
+.aq-btn-primary:focus-visible {
+  background: #6B56FF;
+  box-shadow: 0 14px 34px -10px rgba(89, 66, 255, 0.75);
 }
 
 .aq-btn-ghost {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.06);
   color: $ink;
-  border-color: $border;
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
-.aq-btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: $border-strong;
-  transform: translateY(-2px);
+.aq-btn-ghost:hover,
+.aq-btn-ghost:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .aq-btn-text {
@@ -464,7 +501,7 @@ ul, ol {
 }
 
 .aq-btn-text:hover {
-  color: $accent;
+  color: $accent-2;
 }
 
 .aq-hero-metrics {
@@ -491,7 +528,7 @@ ul, ol {
 }
 
 .aq-metric-suffix {
-  color: $accent;
+  color: $accent-2;
   margin-left: 1px;
 }
 
@@ -516,7 +553,7 @@ ul, ol {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.04),
     0 30px 70px rgba(0, 0, 0, 0.55),
-    0 0 0 1px rgba(16, 185, 129, 0.1);
+    0 0 0 1px rgba(89, 66, 255, 0.1);
   overflow: hidden;
   font-family: $mono-font;
   animation: aq-float 9s ease-in-out infinite;
@@ -581,7 +618,7 @@ ul, ol {
 .aq-code-body .kw  { color: #f472b6; }
 .aq-code-body .fn  { color: #60a5fa; }
 .aq-code-body .id  { color: #e2e8f0; }
-.aq-code-body .ty  { color: #34d399; }
+.aq-code-body .ty  { color: #3DDC84; }
 .aq-code-body .str { color: #fde68a; }
 .aq-code-body .num { color: #fb923c; }
 
@@ -604,7 +641,7 @@ ul, ol {
   border-radius: 999px;
   background: $accent-soft;
   color: $accent-2;
-  border: 1px solid rgba(16, 185, 129, 0.28);
+  border: 1px solid rgba(89, 66, 255, 0.28);
 }
 
 .aq-tag.muted {
@@ -695,7 +732,7 @@ ul, ol {
   opacity: 1;
   color: $ink;
   background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(16, 185, 129, 0.3);
+  border-color: rgba(89, 66, 255, 0.3);
   transform: translateY(-2px);
 
   img {
@@ -715,7 +752,7 @@ ul, ol {
 .aq-section {
   width: 100%;
   max-width: $shell-max;
-  margin: clamp(3.5rem, 6vw, 5rem) auto 0;
+  margin: clamp(6rem, 9.7vw, 8.75rem) auto 0;
   padding: 0 $shell-pad;
 }
 
@@ -724,8 +761,8 @@ ul, ol {
 }
 
 .aq-sec-head {
-  max-width: 760px;
-  margin: 0 0 2.25rem;
+  max-width: 900px;
+  margin: 0 0 3rem;
 }
 
 .aq-sec-eyebrow-row {
@@ -742,34 +779,36 @@ ul, ol {
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: $accent;
+  color: $accent-2;
   background: $accent-soft;
-  border: 1px solid rgba(16, 185, 129, 0.25);
+  border: 1px solid rgba(89, 66, 255, 0.25);
   border-radius: 6px;
   padding: 3px 8px;
 }
 
 .aq-sec-eyebrow {
   font-family: $display-font;
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
-  color: $accent;
+  letter-spacing: 1.5px;
+  color: $accent-2;
 }
 
 .aq-sec-title {
   font-family: $display-font;
-  font-size: clamp(1.75rem, 3.6vw, 2.4rem);
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  margin: 0 0 0.65rem;
+  font-weight: 800;
+  font-size: clamp(2.125rem, 4.2vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  margin: 0 0 0.9rem;
 }
 
 .aq-sec-sub {
-  font-size: 1rem;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.6;
   color: $ink-dim;
-  max-width: 640px;
+  max-width: 680px;
 }
 
 /* ==================================================================
@@ -796,8 +835,8 @@ ul, ol {
   position: relative;
   background: $bg-elev;
   border: 1px solid $border;
-  border-radius: $radius;
-  padding: 1.5rem;
+  border-radius: 24px;
+  padding: 2rem;
   transition: transform 0.3s $ease, border-color 0.3s $ease, box-shadow 0.3s $ease, background 0.3s $ease;
   min-width: 0;
   overflow: hidden;
@@ -808,7 +847,7 @@ ul, ol {
 
 .aq-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(16, 185, 129, 0.45);
+  border-color: rgba(89, 66, 255, 0.45);
   background: $bg-elev-2;
   box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
 }
@@ -820,7 +859,7 @@ ul, ol {
   inset: 0;
   background: radial-gradient(
     320px circle at var(--mx, 50%) var(--my, 0%),
-    rgba(16, 185, 129, 0.18),
+    rgba(89, 66, 255, 0.18),
     transparent 60%
   );
   opacity: 0;
@@ -853,7 +892,7 @@ ul, ol {
   background: linear-gradient(135deg, $accent 0%, $accent-dark 100%);
   color: #fff;
   font-size: 1.1rem;
-  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35);
+  box-shadow: 0 8px 20px rgba(89, 66, 255, 0.35);
   transition: transform 0.3s $ease;
 }
 
@@ -933,13 +972,12 @@ ul, ol {
 .aq-app { align-self: start; }
 
 .aq-chip-row li {
-  font-size: 0.72rem;
-  font-weight: 500;
-  padding: 0.3rem 0.55rem;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid $border;
-  color: $ink-dim;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #D4D4D8;
 }
 
 .aq-app-cta {
@@ -993,7 +1031,7 @@ ul, ol {
   transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
 }
 
-.aq-carousel-btn:hover:not(:disabled) { background: $accent-soft; border-color: $accent; }
+.aq-carousel-btn:hover:not(:disabled) { background: $accent-soft; border-color: $accent-2; }
 .aq-carousel-btn:disabled { opacity: 0.35; cursor: default; }
 
 .aq-carousel {
@@ -1073,7 +1111,7 @@ ul, ol {
   text-transform: uppercase;
   padding: 0.3rem 0.6rem;
   border-radius: 999px;
-  background: rgba(10, 14, 22, 0.85);
+  background: rgba(11, 11, 15, 0.85);
   border: 1px solid $border-strong;
   color: $accent-2;
 }
@@ -1127,13 +1165,13 @@ ul, ol {
   border-radius: 50%;
   background: $bg;
   border: 2px solid $accent;
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+  box-shadow: 0 0 0 4px rgba(89, 66, 255, 0.15);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .aq-timeline-item:hover .aq-timeline-dot {
   transform: scale(1.15);
-  box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.25);
+  box-shadow: 0 0 0 6px rgba(89, 66, 255, 0.25);
 }
 
 .aq-timeline-meta {
@@ -1166,7 +1204,7 @@ ul, ol {
 }
 
 .aq-timeline-body:hover {
-  border-color: rgba(16, 185, 129, 0.4);
+  border-color: rgba(89, 66, 255, 0.4);
   background: $bg-elev-2;
   transform: translateX(3px);
 }
@@ -1178,7 +1216,7 @@ ul, ol {
 
 .aq-timeline-company {
   font-size: 0.88rem;
-  color: $accent;
+  color: $accent-2;
   margin: 0 0 0.6rem;
   font-weight: 600;
 }
@@ -1217,9 +1255,9 @@ ul, ol {
   font-family: $display-font;
   font-size: 0.85rem;
   font-weight: 600;
-  color: $accent;
+  color: $accent-2;
   background: $accent-soft;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  border: 1px solid rgba(89, 66, 255, 0.3);
   border-radius: 10px;
   transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
 }
@@ -1227,7 +1265,7 @@ ul, ol {
 .aq-timeline-link:hover {
   background: $accent;
   color: #fff;
-  border-color: $accent;
+  border-color: $accent-2;
   transform: translateY(-2px);
 }
 
@@ -1254,7 +1292,7 @@ ul, ol {
   background: linear-gradient(135deg, $accent 0%, $accent-dark 100%);
   color: #fff;
   font-size: 1rem;
-  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 6px 16px rgba(89, 66, 255, 0.3);
 }
 
 .aq-stack-col h3 {
@@ -1322,7 +1360,7 @@ ul, ol {
   font-family: $display-font;
   font-size: 0.78rem;
   font-weight: 600;
-  color: $accent;
+  color: $accent-2;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   margin-bottom: 0.2rem;
@@ -1354,7 +1392,7 @@ ul, ol {
   font-family: $display-font;
   font-size: 0.85rem;
   font-weight: 600;
-  color: $accent;
+  color: $accent-2;
   transition: gap 0.2s ease, color 0.2s ease;
 }
 
@@ -1382,7 +1420,7 @@ ul, ol {
 .aq-faq-item:hover { background: $bg-elev-2; }
 
 .aq-faq-item.is-open {
-  border-color: rgba(16, 185, 129, 0.4);
+  border-color: rgba(89, 66, 255, 0.4);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   background: $bg-elev-2;
 }
@@ -1405,11 +1443,11 @@ ul, ol {
   transition: color 0.2s ease;
 }
 
-.aq-faq-q:hover { color: $accent; }
+.aq-faq-q:hover { color: $accent-2; }
 
 .aq-faq-q i {
   font-size: 0.8rem;
-  color: $accent;
+  color: $accent-2;
   transition: transform 0.25s $ease;
 }
 
@@ -1441,9 +1479,9 @@ ul, ol {
   position: relative;
   padding: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 3vw, 2.5rem);
   background:
-    radial-gradient(circle at top left, rgba(16, 185, 129, 0.18) 0%, transparent 55%),
+    radial-gradient(circle at top left, rgba(89, 66, 255, 0.18) 0%, transparent 55%),
     $bg-elev;
-  border: 1px solid rgba(16, 185, 129, 0.25);
+  border: 1px solid rgba(89, 66, 255, 0.25);
   border-radius: $radius-lg;
   overflow: hidden;
 }
@@ -1455,7 +1493,7 @@ ul, ol {
   right: -120px;
   width: 320px;
   height: 320px;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.18), transparent 65%);
+  background: radial-gradient(circle, rgba(89, 66, 255, 0.18), transparent 65%);
   filter: blur(40px);
   pointer-events: none;
 }
@@ -1496,7 +1534,7 @@ ul, ol {
 
 .aq-contact-channel:hover {
   transform: translateY(-3px);
-  border-color: rgba(16, 185, 129, 0.45);
+  border-color: rgba(89, 66, 255, 0.45);
   background: rgba(255, 255, 255, 0.05);
 }
 
@@ -1543,7 +1581,7 @@ ul, ol {
 }
 
 .aq-contact-go {
-  color: $accent;
+  color: $accent-2;
   font-size: 0.85rem;
   opacity: 0;
   transform: translate(-6px, 6px);
@@ -1605,7 +1643,7 @@ ul, ol {
   color: #fff;
   border: 0;
   cursor: pointer;
-  box-shadow: 0 12px 30px rgba(16, 185, 129, 0.45);
+  box-shadow: 0 12px 30px rgba(89, 66, 255, 0.45);
   z-index: 60;
   opacity: 0;
   transform: translateY(20px);
@@ -1680,7 +1718,7 @@ ul, ol {
     align-items: stretch;
     gap: 0.25rem;
     padding: 0.75rem $shell-pad 1rem;
-    background: rgba(10, 14, 22, 0.96);
+    background: rgba(11, 11, 15, 0.96);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid $border;
