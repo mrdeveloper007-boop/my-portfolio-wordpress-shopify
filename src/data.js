@@ -15,6 +15,14 @@ import athenaShot from "./assets/images/athena.jpg";
 import sisiniShot from "./assets/images/sisini.jpg";
 import speakNowShot from "./assets/images/speaknow.jpg";
 import dccShot from "./assets/images/dcc.jpg";
+import lostFoundShot from "./assets/images/lostfound.jpg";
+import g1Shot from "./assets/images/g1.jpg";
+import moroccoShot from "./assets/images/morocco.jpg";
+import centShot from "./assets/images/cent.jpg";
+import galShot from "./assets/images/gal.jpg";
+import nanoShot from "./assets/images/nano.jpg";
+import graceShot from "./assets/images/grace.jpg";
+import blackAugustShot from "./assets/images/augustin.jpg";
 
 export const profile = {
   name: "Abdul Qadeer",
@@ -56,10 +64,18 @@ export const clients = [
 // from that URL. Add new work here and it appears in the Live websites section.
 export const sites = [
   {
+    name: "Lost & Found Boutique",
+    platform: "WordPress",
+    desc: "WooCommerce store for vintage and deadstock finds, with category navigation (Purses, Fragrances, Shoes, Jewelry, Clothing), product search, cart and a latest-find product card on the homepage.",
+    tags: ["WordPress","WooCommerce","eCommerce"],
+    image: lostFoundShot,
+    url: "https://shoplostandfoundboutique.com/"
+  },
+  {
     name: "Athena Medical Headwear",
     platform: "Shopify",
     desc: "Storefront for handmade, satin-lined medical headwear, with shop-by-style navigation and a clear first-order offer.",
-    tags: ["Shopify", "Liquid", "Online Store 2.0"],
+    tags: ["Shopify","Liquid","Online Store 2.0"],
     image: athenaShot,
     url: "https://athenamedicalheadwear.com/"
   },
@@ -67,15 +83,63 @@ export const sites = [
     name: "Democracy Council (DCC)",
     platform: "WordPress",
     desc: "Fully custom theme built from scratch with per-section PHP partials, an interactive SVG world map and ACF toggles to show or hide each section per page.",
-    tags: ["WordPress", "PHP", "ACF", "Vanilla JS"],
+    tags: ["WordPress","PHP","ACF","Vanilla JS"],
     image: dccShot,
     url: "https://demcouncil.org/"
+  },
+  {
+    name: "G1 Security Systems",
+    platform: "WordPress",
+    desc: "Local service website for a South Croydon CCTV and security installer, with service pages, a free-quote button, tap-to-call and a callback widget.",
+    tags: ["WordPress","Local business","Lead generation"],
+    image: g1Shot,
+    url: "https://g1securitysystem.co.uk/"
+  },
+  {
+    name: "Morocco Life Trips",
+    platform: "WordPress",
+    desc: "Tour-operator website with a Plan Your Trip action, WhatsApp contact, language switcher and cookie consent.",
+    tags: ["WordPress","Travel","WhatsApp CTA"],
+    image: moroccoShot,
+    url: "https://moroccolifetrips.com/"
+  },
+  {
+    name: "Cent Digital",
+    platform: "WordPress",
+    desc: "Website for a Newcastle SEO consultant, built around a Book a free chat action, phone number, case studies and insights.",
+    tags: ["WordPress","SEO consultant","Lead generation"],
+    image: centShot,
+    url: "https://centdigital.com.au/"
+  },
+  {
+    name: "Global Automotive Law",
+    platform: "WordPress",
+    desc: "Boutique law firm website with a services menu, office locations bar and a clear Get In Touch action.",
+    tags: ["WordPress","Law firm","Corporate"],
+    image: galShot,
+    url: "https://globalautomotivelaw.com/"
+  },
+  {
+    name: "Nano BlueSkies",
+    platform: "WordPress",
+    desc: "Corporate site for a carbon technology company, with a full-screen hero, problem and solution sections and a contact bar.",
+    tags: ["WordPress","Corporate","Clean-tech"],
+    image: nanoShot,
+    url: "https://nanoblueskies.com/"
+  },
+  {
+    name: "Grace Omena",
+    platform: "WordPress",
+    desc: "Author website with a book showcase hero, plus Books, About, Blogs and Contact pages.",
+    tags: ["WordPress","Author","Book showcase"],
+    image: graceShot,
+    url: "https://graceomena.com/"
   },
   {
     name: "Speak Now",
     platform: "WordPress",
     desc: "Custom theme where editors control padding, typography and colours per section through ACF, plus a custom subscriber post type.",
-    tags: ["WordPress", "ACF", "Custom post type", "CSS variables"],
+    tags: ["WordPress","ACF","Custom post type","CSS variables"],
     image: speakNowShot,
     url: "https://togetherwespeaknow.org/"
   },
@@ -83,9 +147,17 @@ export const sites = [
     name: "Sisi Ni",
     platform: "WordPress",
     desc: "Nonprofit website supporting refugee families at Dzaleka, Malawi, built around stories and a clear Give Now action.",
-    tags: ["WordPress", "Custom design", "Donations"],
+    tags: ["WordPress","Nonprofit","Donations"],
     image: sisiniShot,
     url: "https://sisini.org/"
+  },
+  {
+    name: "Black August in the Park",
+    platform: "WordPress",
+    desc: "Event website with Book Your Hotel and Get Your Pass buttons in the header, plus FAQ, album and events pages.",
+    tags: ["WordPress","Events","Ticketing links"],
+    image: blackAugustShot,
+    url: "https://blackaugustinthepark.com/"
   }
 ];
 

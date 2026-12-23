@@ -538,15 +538,90 @@ function Work() {
    ================================================================== */
 function Websites() {
   const ref = useReveal();
+  const track = useRef(null);
+  const [filter, setFilter] = useState("All");
+  const [pos, setPos] = useState({prev: false, next: true});
+  const shown = useMemo(
+    () => (filter === "All" ? sites : sites.filter((s) => s.platform === filter)),
+    [filter]
+  );
+  const update = useCallback(() => {
+    const el = track.current;
+    if (!el) return;
+    setPos({
+      prev: el.scrollLeft > 4,
+      next: el.scrollLeft + el.clientWidth < el.scrollWidth - 4
+    });
+  }, []);
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    el.scrollTo({left: 0});
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, [shown, update]);
+  const slide = (dir) => {
+    const el = track.current;
+    if (!el) return;
+    const card = el.querySelector(".aq-site");
+    const step = card ? card.getBoundingClientRect().width + 18 : el.clientWidth;
+    el.scrollBy({left: dir * step, behavior: "smooth"});
+  };
+  const filters = ["All", "WordPress", "Shopify"];
   return (
     <section className="aq-section aq-reveal" id="websites" ref={ref}>
       <SectionHead
         eyebrow="Live websites"
         title="Shopify and WordPress sites you can open right now."
-        sub="Real client websites, live on the internet. Screenshots are taken from the live sites."
+        sub="Real websites, live on the internet. Screenshots are taken from the live sites."
       />
-      <div className="aq-grid aq-grid-2">
-        {sites.map((s) => (
+      <div className="aq-carousel-bar">
+        <div className="aq-filter" role="tablist" aria-label="Filter websites">
+          {filters.map((f) => (
+            <button
+              key={f}
+              type="button"
+              role="tab"
+              aria-selected={filter === f}
+              className={"aq-filter-btn" + (filter === f ? " is-on" : "")}
+              onClick={() => setFilter(f)}
+            >
+              {f}
+            </button>
+          ))}
+        </div>
+        <div className="aq-carousel-nav">
+          <span className="aq-carousel-count">{shown.length} sites</span>
+          <button
+            type="button"
+            className="aq-carousel-btn"
+            onClick={() => slide(-1)}
+            disabled={!pos.prev}
+            aria-label="Previous websites"
+          >
+            <i className="fas fa-arrow-left" />
+          </button>
+          <button
+            type="button"
+            className="aq-carousel-btn"
+            onClick={() => slide(1)}
+            disabled={!pos.next}
+            aria-label="Next websites"
+          >
+            <i className="fas fa-arrow-right" />
+          </button>
+        </div>
+      </div>
+      <div
+        className="aq-carousel"
+        ref={track}
+        onScroll={update}
+        tabIndex={0}
+        role="region"
+        aria-label="Live websites carousel"
+      >
+        {shown.map((s) => (
           <a
             className="aq-card aq-site"
             key={s.url}
