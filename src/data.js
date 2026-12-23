@@ -23,6 +23,10 @@ import galShot from "./assets/images/gal.jpg";
 import nanoShot from "./assets/images/nano.jpg";
 import graceShot from "./assets/images/grace.jpg";
 import blackAugustShot from "./assets/images/augustin.jpg";
+import fashionphileShot from "./assets/images/fashionphile.jpg";
+import kiddospaceShot from "./assets/images/kiddospace.jpg";
+import scrubserShot from "./assets/images/scrubser.jpg";
+import valleyShot from "./assets/images/valley.jpg";
 
 export const profile = {
   name: "Abdul Qadeer",
@@ -62,14 +66,14 @@ export const clients = [
 
 // Live websites. Every entry has a public URL and a screenshot taken
 // from that URL. Add new work here and it appears in the Live websites section.
-export const sites = [
+export const shopifySites = [
   {
-    name: "Lost & Found Boutique",
-    platform: "WordPress",
-    desc: "WooCommerce store for vintage and deadstock finds, with category navigation (Purses, Fragrances, Shoes, Jewelry, Clothing), product search, cart and a latest-find product card on the homepage.",
-    tags: ["WordPress","WooCommerce","eCommerce"],
-    image: lostFoundShot,
-    url: "https://shoplostandfoundboutique.com/"
+    name: "Fashionphile",
+    platform: "Shopify",
+    desc: "Luxury pre-owned marketplace. Built 12+ custom pages on Dawn with reusable sections and blocks, plus the interactive “Is This Authentic?” game.",
+    tags: ["Shopify", "Dawn", "Vanilla JS"],
+    image: fashionphileShot,
+    url: "https://www.fashionphile.com/"
   },
   {
     name: "Athena Medical Headwear",
@@ -78,6 +82,41 @@ export const sites = [
     tags: ["Shopify","Liquid","Online Store 2.0"],
     image: athenaShot,
     url: "https://athenamedicalheadwear.com/"
+  },
+  {
+    name: "The Kiddospace",
+    platform: "Shopify",
+    desc: "Storefront revamp for a children’s brand: metafield and metaobject powered sections, advanced filtering and Figma-to-Liquid builds.",
+    tags: ["Shopify", "Metaobjects", "Figma to Liquid"],
+    image: kiddospaceShot,
+    url: "https://thekiddospacestore.com/"
+  },
+  {
+    name: "Scrubser",
+    platform: "Shopify",
+    desc: "Dawn-based medical apparel store built from scratch, with multi-level brand navigation, Quick Buy and Shopify-native filtering.",
+    tags: ["Shopify", "Dawn", "Custom theme"],
+    image: scrubserShot,
+    url: "https://scrubser-shop.com/"
+  },
+  {
+    name: "Valley Eyewear",
+    platform: "Shopify",
+    desc: "Hover-triggered mega menu and a custom product page with metafield lens bundles, dynamic pricing and a virtual try-on tool.",
+    tags: ["Shopify", "Metafields", "Product page"],
+    image: valleyShot,
+    url: "https://valleyeyewear.com/"
+  }
+];
+
+export const wordpressSites = [
+  {
+    name: "Lost & Found Boutique",
+    platform: "WordPress",
+    desc: "WooCommerce store for vintage and deadstock finds, with category navigation (Purses, Fragrances, Shoes, Jewelry, Clothing), product search, cart and a latest-find product card on the homepage.",
+    tags: ["WordPress","WooCommerce","eCommerce"],
+    image: lostFoundShot,
+    url: "https://shoplostandfoundboutique.com/"
   },
   {
     name: "Democracy Council (DCC)",
@@ -437,7 +476,8 @@ export const faqs = [
 
 export const nav = [
   {label: "Work", href: "#work"},
-  {label: "Websites", href: "#websites"},
+  {label: "Shopify", href: "#shopify"},
+  {label: "WordPress", href: "#wordpress"},
   {label: "Services", href: "#services"},
   {label: "Experience", href: "#experience"},
   {label: "Stack", href: "#stack"},

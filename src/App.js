@@ -12,7 +12,8 @@ import {
   clients,
   services,
   apps,
-  sites,
+  shopifySites,
+  wordpressSites,
   experience,
   stack,
   education,
@@ -536,15 +537,11 @@ function Work() {
 /* ==================================================================
    Live websites (Shopify + WordPress)
    ================================================================== */
-function Websites() {
+function SiteCarousel({id, eyebrow, title, sub, items}) {
   const ref = useReveal();
   const track = useRef(null);
-  const [filter, setFilter] = useState("All");
   const [pos, setPos] = useState({prev: false, next: true});
-  const shown = useMemo(
-    () => (filter === "All" ? sites : sites.filter((s) => s.platform === filter)),
-    [filter]
-  );
+  const shown = items;
   const update = useCallback(() => {
     const el = track.current;
     if (!el) return;
@@ -568,29 +565,10 @@ function Websites() {
     const step = card ? card.getBoundingClientRect().width + 18 : el.clientWidth;
     el.scrollBy({left: dir * step, behavior: "smooth"});
   };
-  const filters = ["All", "WordPress", "Shopify"];
   return (
-    <section className="aq-section aq-reveal" id="websites" ref={ref}>
-      <SectionHead
-        eyebrow="Live websites"
-        title="Shopify and WordPress sites you can open right now."
-        sub="Real websites, live on the internet. Screenshots are taken from the live sites."
-      />
+    <section className="aq-section aq-reveal" id={id} ref={ref}>
+      <SectionHead eyebrow={eyebrow} title={title} sub={sub} />
       <div className="aq-carousel-bar">
-        <div className="aq-filter" role="tablist" aria-label="Filter websites">
-          {filters.map((f) => (
-            <button
-              key={f}
-              type="button"
-              role="tab"
-              aria-selected={filter === f}
-              className={"aq-filter-btn" + (filter === f ? " is-on" : "")}
-              onClick={() => setFilter(f)}
-            >
-              {f}
-            </button>
-          ))}
-        </div>
         <div className="aq-carousel-nav">
           <span className="aq-carousel-count">{shown.length} sites</span>
           <button
@@ -619,7 +597,7 @@ function Websites() {
         onScroll={update}
         tabIndex={0}
         role="region"
-        aria-label="Live websites carousel"
+        aria-label={title}
       >
         {shown.map((s) => (
           <a
@@ -650,6 +628,30 @@ function Websites() {
         ))}
       </div>
     </section>
+  );
+}
+
+function ShopifySites() {
+  return (
+    <SiteCarousel
+      id="shopify"
+      eyebrow="Shopify stores"
+      title="Live Shopify stores you can open right now."
+      sub="Storefronts I have built or extended. Screenshots are taken from the live sites."
+      items={shopifySites}
+    />
+  );
+}
+
+function WordPressSites() {
+  return (
+    <SiteCarousel
+      id="wordpress"
+      eyebrow="WordPress websites"
+      title="WordPress sites, from custom themes to WooCommerce."
+      sub="Business, nonprofit and eCommerce websites that are live today. Screenshots are taken from the live sites."
+      items={wordpressSites}
+    />
   );
 }
 
@@ -979,7 +981,8 @@ export default function App() {
         <TrustStrip />
         <Services />
         <Work />
-        <Websites />
+        <ShopifySites />
+        <WordPressSites />
         <Experience />
         <Stack />
         <Education />
